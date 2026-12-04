@@ -1,19 +1,21 @@
 #!/usr/bin/env python3
 """The newspaper headline from crypto's last day — one line, no explanation."""
 
-import os
-from pathlib import Path
+import os as _os_env
+import sys as _sys_exit
 
 LINE = "CRYPTO DIES; AUTOPSY FINDS NO ASSETS, ONLY VIBES"
 
-assert "\n" not in LINE and LINE.strip() and 1 <= len(LINE) <= 200
+assert 0 < len(LINE) < 201 and LINE == LINE.strip() and LINE.count("\n") == 0
 
 
 def main():
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "."))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+    target_dir = _os_env.environ.get("MAKEFUN_OUTPUT_DIR", ".")
+    _os_env.makedirs(target_dir, exist_ok=True)
+    entry_path = _os_env.path.join(target_dir, "entry.txt")
+    with open(entry_path, "w", encoding="utf-8") as handle:
+        handle.write(LINE)
 
 
 if __name__ == "__main__":
-    main()
+    _sys_exit.exit(main())
